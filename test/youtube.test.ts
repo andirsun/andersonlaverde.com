@@ -1,11 +1,8 @@
 import { readFileSync } from "node:fs";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test } from "vite-plus/test";
 import { parseFeed, thumbnailUrl } from "@/lib/youtube";
 
-const REAL_FEED = readFileSync(
-  new URL("./fixtures/channel-feed.xml", import.meta.url),
-  "utf8",
-);
+const REAL_FEED = readFileSync(new URL("./fixtures/channel-feed.xml", import.meta.url), "utf8");
 
 describe("parseFeed", () => {
   test("returns one video per feed entry", () => {
@@ -30,7 +27,9 @@ describe("parseFeed", () => {
 
   test("preserves accents and emoji in titles", () => {
     const titles = parseFeed(REAL_FEED).map((v) => v.title);
-    expect(titles).toContain("¡Vi pingüinos por primera vez! - Oceanario de Lisboa 🦈 - Portugual 🇵🇹");
+    expect(titles).toContain(
+      "¡Vi pingüinos por primera vez! - Oceanario de Lisboa 🦈 - Portugual 🇵🇹",
+    );
   });
 
   test("decodes XML entities in titles", () => {

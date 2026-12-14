@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, test, vi } from "vitest";
+import { afterEach, describe, expect, test, vi } from "vite-plus/test";
 import {
   MAX_SUBSCRIBERS,
   addSubscriber,
@@ -11,7 +11,11 @@ import {
 } from "@/lib/subscribers";
 
 const NOW = new Date("2026-10-02T09:00:00Z");
-const me = { email: "hola@andersonlaverde.com", token: "a".repeat(32), subscribedAt: NOW.toISOString() };
+const me = {
+  email: "hola@andersonlaverde.com",
+  token: "a".repeat(32),
+  subscribedAt: NOW.toISOString(),
+};
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -24,7 +28,16 @@ describe("normalizeEmail", () => {
   });
 
   test("rejects junk and header-injection attempts", () => {
-    for (const bad of ["", "no-at", "a@b", "a b@c.com", "a@b.com\nBcc: x@y.com", "<a@b.com>", 42, null]) {
+    for (const bad of [
+      "",
+      "no-at",
+      "a@b",
+      "a b@c.com",
+      "a@b.com\nBcc: x@y.com",
+      "<a@b.com>",
+      42,
+      null,
+    ]) {
       expect(normalizeEmail(bad)).toBeNull();
     }
   });
@@ -55,7 +68,10 @@ describe("addSubscriber", () => {
 
   test("refuses once the list is full", () => {
     const full = {
-      subscribers: Array.from({ length: MAX_SUBSCRIBERS }, (_, i) => ({ ...me, email: `u${i}@x.co` })),
+      subscribers: Array.from({ length: MAX_SUBSCRIBERS }, (_, i) => ({
+        ...me,
+        email: `u${i}@x.co`,
+      })),
     };
     expect(addSubscriber(full, "ana@ejemplo.co", "b".repeat(32), NOW).result).toBe("full");
   });
@@ -97,13 +113,19 @@ describe("updateSubscribers", () => {
 
   test("writes the change", async () => {
     const gh = githubStub(0);
-    await updateSubscribers((list) => ({ ...addSubscriber(list, "ana@ejemplo.co", "b".repeat(32), NOW), message: "add" }));
+    await updateSubscribers((list) => ({
+      ...addSubscriber(list, "ana@ejemplo.co", "b".repeat(32), NOW),
+      message: "add",
+    }));
     expect(gh.stored().subscribers.map((s) => s.email)).toContain("ana@ejemplo.co");
   });
 
   test("retries when someone else wrote first", async () => {
     const gh = githubStub(1);
-    await updateSubscribers((list) => ({ ...addSubscriber(list, "ana@ejemplo.co", "b".repeat(32), NOW), message: "add" }));
+    await updateSubscribers((list) => ({
+      ...addSubscriber(list, "ana@ejemplo.co", "b".repeat(32), NOW),
+      message: "add",
+    }));
     expect(gh.stored().subscribers).toHaveLength(2);
     expect(gh.fetchMock).toHaveBeenCalledTimes(4);
   });

@@ -1,18 +1,18 @@
 import { readFileSync } from "node:fs";
-import { afterEach, describe, expect, test, vi } from "vitest";
+import { afterEach, describe, expect, test, vi } from "vite-plus/test";
 import { FALLBACK_VIDEOS, getVideos } from "@/data/videos";
 
-const REAL_FEED = readFileSync(
-  new URL("./fixtures/channel-feed.xml", import.meta.url),
-  "utf8",
-);
+const REAL_FEED = readFileSync(new URL("./fixtures/channel-feed.xml", import.meta.url), "utf8");
 
 afterEach(() => {
   vi.unstubAllGlobals();
 });
 
 function stubFetch(impl: (url: string, init?: RequestInit) => Promise<Response> | Response) {
-  vi.stubGlobal("fetch", vi.fn((url: string | URL, init?: RequestInit) => impl(String(url), init)));
+  vi.stubGlobal(
+    "fetch",
+    vi.fn((url: string | URL, init?: RequestInit) => impl(String(url), init)),
+  );
 }
 
 describe("getVideos", () => {

@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { afterEach, describe, expect, test, vi } from "vitest";
+import { afterEach, describe, expect, test, vi } from "vite-plus/test";
 import { getDays, getDigest } from "@/data/noticias";
 import { isDigestDate, parseDigest, parseIndex } from "@/lib/noticias";
 
@@ -12,7 +12,10 @@ afterEach(() => {
 });
 
 function stubFetch(impl: (url: string) => Promise<Response> | Response) {
-  vi.stubGlobal("fetch", vi.fn((url: string | URL) => impl(String(url))));
+  vi.stubGlobal(
+    "fetch",
+    vi.fn((url: string | URL) => impl(String(url))),
+  );
 }
 
 describe("parseDigest", () => {
@@ -29,13 +32,18 @@ describe("parseDigest", () => {
   test("keeps article links inline in paragraph order", () => {
     const first = parseDigest(REAL_DIGEST)!.national.sections[0].paragraphs[0];
 
-    expect(first[1]).toMatchObject({ text: "La Silla Vacía", href: expect.stringMatching(/^https:\/\/www\.lasillavacia\.com\//) });
+    expect(first[1]).toMatchObject({
+      text: "La Silla Vacía",
+      href: expect.stringMatching(/^https:\/\/www\.lasillavacia\.com\//),
+    });
   });
 
   test("drops links that are not http(s) but keeps their text", () => {
     const d = parseDigest({
       date: "2026-10-02",
-      national: { sections: [{ title: "T", paragraphs: [[{ text: "clic", href: "javascript:alert(1)" }]] }] },
+      national: {
+        sections: [{ title: "T", paragraphs: [[{ text: "clic", href: "javascript:alert(1)" }]] }],
+      },
     })!;
 
     expect(d.national.sections[0].paragraphs[0][0]).toEqual({ text: "clic" });

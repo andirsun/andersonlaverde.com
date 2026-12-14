@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { afterEach, describe, expect, test, vi } from "vitest";
+import { afterEach, describe, expect, test, vi } from "vite-plus/test";
 import { FALLBACK_POSTS, getPosts } from "@/data/posts";
 import { parseMediumFeed } from "@/lib/medium";
 
@@ -41,15 +41,26 @@ describe("parseMediumFeed", () => {
 
 describe("getPosts", () => {
   test("returns the feed's posts", async () => {
-    vi.stubGlobal("fetch", vi.fn(async () => new Response(REAL_FEED, { status: 200 })));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response(REAL_FEED, { status: 200 })),
+    );
     expect(await getPosts()).toHaveLength(3);
   });
 
   test("falls back to the snapshot when medium is down or returns junk", async () => {
-    vi.stubGlobal("fetch", vi.fn(async () => { throw new Error("ENOTFOUND"); }));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => {
+        throw new Error("ENOTFOUND");
+      }),
+    );
     expect(await getPosts()).toEqual(FALLBACK_POSTS);
 
-    vi.stubGlobal("fetch", vi.fn(async () => new Response("<html/>", { status: 200 })));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response("<html/>", { status: 200 })),
+    );
     expect(await getPosts()).toEqual(FALLBACK_POSTS);
   });
 
