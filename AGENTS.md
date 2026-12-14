@@ -33,21 +33,32 @@ Anderson reviews every change on its Vercel preview before it reaches production
 | Styling | Tailwind CSS 4.3.3 + semantic CSS in `globals.css` |
 | Language | TypeScript 5.9, strict |
 | Host | Vercel |
-| Lint | ESLint 10, flat config (`eslint.config.mjs`) |
-| Tests | Vitest (`npm test`) |
+| Lint / format | Vite+ `vp check`: Oxlint + Oxfmt + type-check (`npm run lint`) |
+| Tests | Vite+ `vp test` (`npm test`) |
 
-## Linting
+## Toolchain: Vite+
 
-`eslint-config-next` is deliberately **not** used. It bundles `eslint-plugin-react`, which still
-calls the `context.getFilename()` API that ESLint 10 removed, so it throws on startup. The
-equivalent coverage is wired up directly in `eslint.config.mjs` from
-`@next/eslint-plugin-next`, `typescript-eslint`, `eslint-plugin-react-hooks` and
-`eslint-plugin-jsx-a11y`. The one rule set lost is `eslint-plugin-react` itself — reinstate it
-(and `eslint-config-next`) once it supports ESLint 10.
+Lint, format, type-check and tests run on [Vite+](https://viteplus.dev) (`vite-plus`, CLI `vp`),
+installed as a devDependency, so `npm ci` brings it and no global install is needed. **Only the
+toolchain** — Next.js still serves and builds the site (`next dev`, `next build`, `next start`), and
+Vercel deploys it as before. Don't let `vp migrate` move dev/build to Vite.
 
-`eslint-plugin-jsx-a11y` runs fine on ESLint 10 but its declared peer range stops at 9, so
-`package.json` pins it with an `overrides` entry. Without that, `npm ci` fails outright and the
-Vercel build breaks — don't remove it.
+- `npm run lint` → `vp check`: Oxfmt format check, Oxlint, and a type-aware type-check. Fix with
+  `npx vp check --fix`.
+- `npm test` → `vp test run` (Vitest bundled in Vite+). Tests import from `vite-plus/test`, not
+  `vitest`.
+- All config is in `vite.config.ts`: the `@` alias for tests, `fmt` and `lint`.
+
+Lint rules were migrated from the old ESLint setup (typescript, react-hooks, Next core-web-vitals,
+jsx-a11y) and now also include Oxlint's `react` plugin, which ESLint 10 couldn't run. Deliberate
+differences, noted in `vite.config.ts`: `nextjs/no-html-link-for-pages` is off (it only means
+something with a `pages/` dir, and Oxlint flags the RSS route link), and `react/purity` is off
+under `src/app/` (server components may call `new Date()`). Not available in Oxlint:
+`@next/next/no-location-assign-relative-destination`, `react-hooks/config`, `react-hooks/gating`.
+
+Oxfmt skips Markdown (`content/posts/*.md` has its own line-based syntax) and `test/fixtures/`.
+The `vite` override in `package.json` points at Vite+'s core and is written by `vp migrate`;
+keep it.
 
 The repo previously held an empty `create-next-app` scaffold on Next 14 / Tailwind 3.
 That was upgraded wholesale. **Files removed in the upgrade:** `tailwind.config.ts`,
