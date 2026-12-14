@@ -10,6 +10,9 @@ npm install
 npm run dev
 ```
 
+Lint, format and type-check with `npm run lint` (Vite+ `vp check`), tests with `npm test`
+(`vp test`). Next.js still runs dev and build.
+
 ## Structure
 
 ```

@@ -9,7 +9,13 @@ type View = "transcript" | "manuscript";
  * server, so the transcript is in the HTML for search engines and readers without JS;
  * the tabs only toggle which one is visible.
  */
-export default function PostViews({ transcript, manuscript }: { transcript: ReactNode; manuscript: ReactNode }) {
+export default function PostViews({
+  transcript,
+  manuscript,
+}: {
+  transcript: ReactNode;
+  manuscript: ReactNode;
+}) {
   const [view, setView] = useState<View>("transcript");
 
   const tab = (id: View, label: string) => (
@@ -38,10 +44,20 @@ export default function PostViews({ transcript, manuscript }: { transcript: Reac
         {tab("transcript", "Leer el texto")}
         {tab("manuscript", "Ver el manuscrito")}
       </div>
-      <div id="panel-transcript" role="tabpanel" aria-labelledby="tab-transcript" hidden={view !== "transcript"}>
+      <div
+        id="panel-transcript"
+        role="tabpanel"
+        aria-labelledby="tab-transcript"
+        hidden={view !== "transcript"}
+      >
         {transcript}
       </div>
-      <div id="panel-manuscript" role="tabpanel" aria-labelledby="tab-manuscript" hidden={view !== "manuscript"}>
+      <div
+        id="panel-manuscript"
+        role="tabpanel"
+        aria-labelledby="tab-manuscript"
+        hidden={view !== "manuscript"}
+      >
         {manuscript}
       </div>
     </>

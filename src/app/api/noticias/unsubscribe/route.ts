@@ -21,12 +21,19 @@ export async function POST(request: Request) {
   try {
     await updateSubscribers((list) => {
       const next = removeByToken(list, token);
-      return { list: next.list, result: next.removed, message: next.removed ? "Remove subscriber" : undefined };
+      return {
+        list: next.list,
+        result: next.removed,
+        message: next.removed ? "Remove subscriber" : undefined,
+      };
     });
     // Already-removed tokens also answer ok: the outcome the visitor wants is the same.
     return Response.json({ ok: true });
   } catch (error) {
     console.error("unsubscribe failed", error);
-    return Response.json({ ok: false, error: "No pude procesar la baja. Inténtalo más tarde." }, { status: 500 });
+    return Response.json(
+      { ok: false, error: "No pude procesar la baja. Inténtalo más tarde." },
+      { status: 500 },
+    );
   }
 }

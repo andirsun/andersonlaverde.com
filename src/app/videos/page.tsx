@@ -34,7 +34,9 @@ export default async function VideosPage() {
     <main>
       <section className="page-head">
         <span className="kind">Videos</span>
-        <h1><T en="Off the clock" es="Fuera del trabajo" /></h1>
+        <h1>
+          <T en="Off the clock" es="Fuera del trabajo" />
+        </h1>
         <p className="lede prose">
           <T
             en="I film bits of my life: moving countries, weekends, and whatever is going on around me. Mostly in Spanish."
@@ -42,12 +44,7 @@ export default async function VideosPage() {
           />
         </p>
         <div className="actions">
-          <a
-            className="btn"
-            href={CHANNEL_URL}
-            target="_blank"
-            rel="noreferrer"
-          >
+          <a className="btn" href={CHANNEL_URL} target="_blank" rel="noreferrer">
             <T en="Subscribe on YouTube" es="Suscribirme en YouTube" />
           </a>
           <Link className="btn-ghost" href="/blog">

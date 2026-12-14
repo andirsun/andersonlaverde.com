@@ -23,11 +23,17 @@ export default function DayPicker({ days, current }: { days: DayEntry[]; current
   const index = days.findIndex((d) => d.date === current);
   const newer = index > 0 ? days[index - 1] : undefined;
   const older = index >= 0 && index < days.length - 1 ? days[index + 1] : undefined;
-  const go = (date: string) => router.push(date === days[0]?.date ? "/noticias" : `/noticias/${date}`);
+  const go = (date: string) =>
+    router.push(date === days[0]?.date ? "/noticias" : `/noticias/${date}`);
 
   return (
     <nav className="dg-picker" aria-label="Elegir día" lang="es">
-      <button className="chip" type="button" disabled={!older} onClick={() => older && go(older.date)}>
+      <button
+        className="chip"
+        type="button"
+        disabled={!older}
+        onClick={() => older && go(older.date)}
+      >
         ← Anterior
       </button>
       <label>
@@ -44,7 +50,12 @@ export default function DayPicker({ days, current }: { days: DayEntry[]; current
           ))}
         </select>
       </label>
-      <button className="chip" type="button" disabled={!newer} onClick={() => newer && go(newer.date)}>
+      <button
+        className="chip"
+        type="button"
+        disabled={!newer}
+        onClick={() => newer && go(newer.date)}
+      >
         Siguiente →
       </button>
     </nav>

@@ -63,8 +63,12 @@ export default function Home() {
             />
           </p>
           <div className="actions">
-            <a className="btn" href="#sections"><T en="Explore" es="Explorar" /></a>
-            <a className="btn-ghost" href="mailto:hola@andersonlaverde.com"><T en="Write to me" es="Escríbeme" /></a>
+            <a className="btn" href="#sections">
+              <T en="Explore" es="Explorar" />
+            </a>
+            <a className="btn-ghost" href="mailto:hola@andersonlaverde.com">
+              <T en="Write to me" es="Escríbeme" />
+            </a>
           </div>
         </div>
         <div className="portrait">
@@ -81,39 +85,76 @@ export default function Home() {
 
       <section id="latest">
         <div className="sec-head">
-          <h2><T en="Latest project" es="Mi proyecto más reciente" /></h2>
-          <span className="right"><T en="in progress" es="en curso" /></span>
+          <h2>
+            <T en="Latest project" es="Mi proyecto más reciente" />
+          </h2>
+          <span className="right">
+            <T en="in progress" es="en curso" />
+          </span>
         </div>
         <div className="cards">
-          <a className="card feature wambito" href="https://wambito.com" target="_blank" rel="noopener">
+          <a
+            className="card feature wambito"
+            href="https://wambito.com"
+            target="_blank"
+            rel="noopener"
+          >
             <span className="feature-copy">
-              <span className="kind"><T en="What I’m building now" es="Lo que estoy construyendo" /></span>
-              <span className="title"><span className="wordmark">Wambito</span> <span className="badge"><T en="In progress" es="En curso" /></span></span>
+              <span className="kind">
+                <T en="What I’m building now" es="Lo que estoy construyendo" />
+              </span>
+              <span className="title">
+                <span className="wordmark">Wambito</span>{" "}
+                <span className="badge">
+                  <T en="In progress" es="En curso" />
+                </span>
+              </span>
               <span className="text prose">
                 <T
                   en="A free, open-source personal finance app: your budget, and you’ll actually enjoy looking after it. Log an expense in seconds and see where your money goes. Web first, then Android and iPhone."
                   es="Una app de finanzas personales gratis y de código abierto: tu presupuesto, y te va a dar gusto cuidarlo. Anota un gasto en segundos y mira en qué se va tu plata. Primero la web, luego Android e iPhone."
                 />
               </span>
-              <span className="go"><T en="See Wambito →" es="Ver Wambito →" /></span>
+              <span className="go">
+                <T en="See Wambito →" es="Ver Wambito →" />
+              </span>
             </span>
-            <Image src="/wambito.webp" alt="Wambito, a gold coin with a smiling face" width={440} height={440} sizes="230px" />
+            <Image
+              src="/wambito.webp"
+              alt="Wambito, a gold coin with a smiling face"
+              width={440}
+              height={440}
+              sizes="230px"
+            />
           </a>
         </div>
       </section>
 
       <section id="sections">
         <div className="sec-head">
-          <h2><T en="What you’ll find here" es="Qué hay aquí" /></h2>
-          <span className="right"><T en="pick one" es="elige uno" /></span>
+          <h2>
+            <T en="What you’ll find here" es="Qué hay aquí" />
+          </h2>
+          <span className="right">
+            <T en="pick one" es="elige uno" />
+          </span>
         </div>
         <div className="cards">
           {SECTIONS.map((s) => (
             <Link className="card" href={s.href} key={s.href}>
-              <span className="kind"><span className="tile">{s.icon}</span>{s.kind}</span>
-              <span className="title"><T en={s.title.en} es={s.title.es} /></span>
-              <span className="text prose"><T en={s.text.en} es={s.text.es} /></span>
-              <span className="go"><T en={s.go.en} es={s.go.es} /></span>
+              <span className="kind">
+                <span className="tile">{s.icon}</span>
+                {s.kind}
+              </span>
+              <span className="title">
+                <T en={s.title.en} es={s.title.es} />
+              </span>
+              <span className="text prose">
+                <T en={s.text.en} es={s.text.es} />
+              </span>
+              <span className="go">
+                <T en={s.go.en} es={s.go.es} />
+              </span>
             </Link>
           ))}
         </div>
@@ -121,7 +162,9 @@ export default function Home() {
 
       <section id="contact" className="contact">
         <div className="contact-box">
-          <h2><T en="Contact me" es="Contáctame" /></h2>
+          <h2>
+            <T en="Contact me" es="Contáctame" />
+          </h2>
           <p className="prose">
             <T
               en="I work remotely. Happy to talk about AI in real products, growth engineering, open source or a good mechanical keyboard."
@@ -129,14 +172,26 @@ export default function Home() {
             />
           </p>
           <div className="links">
-            {LINKS.map((l) => <a className="chip" href={l.url} key={l.url}>{l.label}</a>)}
+            {LINKS.map((l) => (
+              <a className="chip" href={l.url} key={l.url}>
+                {l.label}
+              </a>
+            ))}
           </div>
         </div>
         <p className="fine">
-          © {new Date().getFullYear()} Anderson Laverde ·{" "}
-          <T en="Icons" es="Íconos" />:{" "}
-          <a href="https://www.streamlinehq.com/icons/plump-line-free" target="_blank" rel="noreferrer">Plump by Streamline</a>,{" "}
-          <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>
+          © {new Date().getFullYear()} Anderson Laverde · <T en="Icons" es="Íconos" />:{" "}
+          <a
+            href="https://www.streamlinehq.com/icons/plump-line-free"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Plump by Streamline
+          </a>
+          ,{" "}
+          <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">
+            CC BY 4.0
+          </a>
         </p>
       </section>
     </main>

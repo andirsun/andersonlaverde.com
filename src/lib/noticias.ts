@@ -68,7 +68,11 @@ function toRegion(v: unknown): Region {
         return {
           title: str(so.title),
           paragraphs: arr(so.paragraphs)
-            .map((p) => arr(p).map(toSegment).filter((x): x is Segment => x !== null))
+            .map((p) =>
+              arr(p)
+                .map(toSegment)
+                .filter((x): x is Segment => x !== null),
+            )
             .filter((p) => p.length > 0),
         };
       })

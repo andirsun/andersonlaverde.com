@@ -33,7 +33,10 @@ export function isToken(raw: unknown): raw is string {
 
 export function newToken(): string {
   const bytes = crypto.getRandomValues(new Uint8Array(24));
-  return btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  return btoa(String.fromCharCode(...bytes))
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_")
+    .replace(/=+$/, "");
 }
 
 export type AddResult = "added" | "exists" | "full";
@@ -52,13 +55,17 @@ export function addSubscriber(
   };
 }
 
-export function removeByToken(list: SubscriberList, token: string): { list: SubscriberList; removed: boolean } {
+export function removeByToken(
+  list: SubscriberList,
+  token: string,
+): { list: SubscriberList; removed: boolean } {
   const subscribers = list.subscribers.filter((s) => s.token !== token);
   return { list: { subscribers }, removed: subscribers.length !== list.subscribers.length };
 }
 
 function parseList(input: unknown): SubscriberList {
-  const raw = input && typeof input === "object" ? (input as { subscribers?: unknown }).subscribers : null;
+  const raw =
+    input && typeof input === "object" ? (input as { subscribers?: unknown }).subscribers : null;
   if (!Array.isArray(raw)) return { subscribers: [] };
   return {
     subscribers: raw.filter(

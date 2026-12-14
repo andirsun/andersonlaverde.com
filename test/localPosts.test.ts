@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test } from "vite-plus/test";
 import { getImage, getLocalPost, getLocalPosts, getPages } from "@/data/localPosts";
 import { buildRss, parsePostFile, pngSize } from "@/lib/localPosts";
 
@@ -33,7 +33,9 @@ describe("parsePostFile", () => {
 
   test("reads a paragraph whose lines all start with > as a quote", () => {
     const body = "> Una nota\n> en dos líneas.\n\nTexto > con flecha.\n";
-    expect(parsePostFile("ok", FILE.replace(/---\n\n[\s\S]*$/, `---\n\n${body}`))?.paragraphs).toEqual([
+    expect(
+      parsePostFile("ok", FILE.replace(/---\n\n[\s\S]*$/, `---\n\n${body}`))?.paragraphs,
+    ).toEqual([
       { text: "Una nota en dos líneas.", quote: true },
       { text: "Texto > con flecha.", quote: false },
     ]);
@@ -41,7 +43,9 @@ describe("parsePostFile", () => {
 
   test("reads an ![alt](file.png) paragraph as an image in the post's folder", () => {
     const body = "![Una captura](captura-1.png)\n\n![Fuera](../../x.png)\n";
-    expect(parsePostFile("ok", FILE.replace(/---\n\n[\s\S]*$/, `---\n\n${body}`))?.paragraphs).toEqual([
+    expect(
+      parsePostFile("ok", FILE.replace(/---\n\n[\s\S]*$/, `---\n\n${body}`))?.paragraphs,
+    ).toEqual([
       { text: "Una captura", quote: false, image: "captura-1.png" },
       { text: "![Fuera](../../x.png)", quote: false },
     ]);
@@ -72,7 +76,12 @@ describe("pngSize", () => {
 describe("buildRss", () => {
   test("escapes every field", () => {
     const xml = buildRss("https://x.test", [
-      { title: "A & <B>", url: "https://x.test/blog/a?b=1&c=2", published: "2026-10-16T00:00:00.000Z", excerpt: '"q"' },
+      {
+        title: "A & <B>",
+        url: "https://x.test/blog/a?b=1&c=2",
+        published: "2026-10-16T00:00:00.000Z",
+        excerpt: '"q"',
+      },
     ]);
     expect(xml).toContain("<title>A &amp; &lt;B&gt;</title>");
     expect(xml).toContain("<link>https://x.test/blog/a?b=1&amp;c=2</link>");
@@ -87,7 +96,8 @@ describe("content/posts", () => {
     expect(posts.length).toBeGreaterThan(0);
     for (const post of posts) {
       expect(getPages(post)).toHaveLength(post.pages);
-      for (const p of post.paragraphs) if (p.image) expect(getImage(post, p.image).width).toBeGreaterThan(0);
+      for (const p of post.paragraphs)
+        if (p.image) expect(getImage(post, p.image).width).toBeGreaterThan(0);
     }
   });
 

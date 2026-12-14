@@ -43,11 +43,17 @@ export function parsePostFile(slug: string, source: string): LocalPost | null {
   const paragraphs: Paragraph[] = m[2]
     .split(/\n\s*\n/)
     .map((block) => {
-      const lines = block.split("\n").map((l) => l.trim()).filter(Boolean);
+      const lines = block
+        .split("\n")
+        .map((l) => l.trim())
+        .filter(Boolean);
       const img = lines.length === 1 ? lines[0].match(IMAGE) : null;
       if (img) return { text: img[1].trim(), quote: false, image: img[2] };
       const quote = lines.length > 0 && lines.every((l) => l.startsWith(">"));
-      const text = (quote ? lines.map((l) => l.replace(/^>\s?/, "")) : lines).join(" ").replace(/\s+/g, " ").trim();
+      const text = (quote ? lines.map((l) => l.replace(/^>\s?/, "")) : lines)
+        .join(" ")
+        .replace(/\s+/g, " ")
+        .trim();
       return { text, quote };
     })
     .filter((p) => p.text);
@@ -75,7 +81,11 @@ export function pngSize(bytes: Uint8Array): { width: number; height: number } | 
 }
 
 function escapeXml(text: string): string {
-  return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }
 
 export type FeedItem = { title: string; url: string; published: string; excerpt: string };

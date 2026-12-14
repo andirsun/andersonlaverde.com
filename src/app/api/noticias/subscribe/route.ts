@@ -38,6 +38,9 @@ export async function POST(request: Request) {
     return Response.json({ ok: true });
   } catch (error) {
     console.error("subscribe failed", error);
-    return Response.json({ ok: false, error: "No pude guardar tu correo. Inténtalo más tarde." }, { status: 500 });
+    return Response.json(
+      { ok: false, error: "No pude guardar tu correo. Inténtalo más tarde." },
+      { status: 500 },
+    );
   }
 }
