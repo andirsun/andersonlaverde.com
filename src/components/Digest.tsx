@@ -115,9 +115,7 @@ export function Archive({ days, current }: { days: DayEntry[]; current?: string 
   return (
     <section className="dg-archive" lang="es">
       <div className="sec-head">
-        <h2>
-          Días anteriores
-        </h2>
+        <h2>Días anteriores</h2>
         <span className="right">{days.length} días</span>
       </div>
       <div className="posts">

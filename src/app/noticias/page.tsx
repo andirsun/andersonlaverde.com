@@ -36,9 +36,7 @@ export default async function NoticiasPage() {
 
       <section className="dg-intro">
         <div className="sec-head">
-          <h2>
-            Por qué existe esto
-          </h2>
+          <h2>Por qué existe esto</h2>
         </div>
         <VideoEmbed id={INTRO_VIDEO.id} title={INTRO_VIDEO.title} />
       </section>

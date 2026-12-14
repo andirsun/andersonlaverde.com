@@ -14,7 +14,9 @@ const REVALIDATE_SECONDS = 3600;
 
 async function fetchJson(file: string): Promise<unknown> {
   try {
-    const response = await fetch(`${RAW_BASE}/${file}`, { next: { revalidate: REVALIDATE_SECONDS } });
+    const response = await fetch(`${RAW_BASE}/${file}`, {
+      next: { revalidate: REVALIDATE_SECONDS },
+    });
     if (!response.ok) return null;
     return await response.json();
   } catch {

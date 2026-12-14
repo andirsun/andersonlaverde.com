@@ -37,7 +37,11 @@ export default function VideoPicker({ videos }: { videos: PickerVideo[] }) {
       <div className="vidmain" ref={player}>
         <VideoEmbed key={current.id} id={current.id} title={current.title} autoplay={picked} />
         <span className="eyebrow">
-          {current.id === videos[0].id ? <T en="Latest" es="Último" /> : <T en="Playing" es="Reproduciendo" />}
+          {current.id === videos[0].id ? (
+            <T en="Latest" es="Último" />
+          ) : (
+            <T en="Playing" es="Reproduciendo" />
+          )}
           {" · "}
           <T en={current.date.en} es={current.date.es} />
         </span>

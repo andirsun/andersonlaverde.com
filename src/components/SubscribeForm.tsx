@@ -14,7 +14,9 @@ export function SubscribeForm() {
     try {
       const res = await fetch("/api/noticias/subscribe", { method: "POST", body: form });
       const body = (await res.json()) as { ok: boolean; error?: string };
-      setState(body.ok ? { kind: "done" } : { kind: "error", message: body.error ?? "Algo falló." });
+      setState(
+        body.ok ? { kind: "done" } : { kind: "error", message: body.error ?? "Algo falló." },
+      );
     } catch {
       setState({ kind: "error", message: "No hay conexión. Inténtalo de nuevo." });
     }
@@ -37,9 +39,22 @@ export function SubscribeForm() {
           <label className="sr-only" htmlFor="sub-email">
             Correo electrónico
           </label>
-          <input id="sub-email" name="email" type="email" required placeholder="tu@correo.com" autoComplete="email" />
+          <input
+            id="sub-email"
+            name="email"
+            type="email"
+            required
+            placeholder="tu@correo.com"
+            autoComplete="email"
+          />
           {/* honeypot: hidden from people, filled by bots */}
-          <input className="sr-only" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+          <input
+            className="sr-only"
+            name="website"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+          />
           <button className="btn" type="submit" disabled={state.kind === "sending"}>
             {state.kind === "sending" ? "Guardando…" : "Suscribirme"}
           </button>
@@ -60,9 +75,13 @@ export function UnsubscribeButton({ token }: { token: string }) {
   async function confirm() {
     setState({ kind: "sending" });
     try {
-      const res = await fetch(`/api/noticias/unsubscribe?t=${encodeURIComponent(token)}`, { method: "POST" });
+      const res = await fetch(`/api/noticias/unsubscribe?t=${encodeURIComponent(token)}`, {
+        method: "POST",
+      });
       const body = (await res.json()) as { ok: boolean; error?: string };
-      setState(body.ok ? { kind: "done" } : { kind: "error", message: body.error ?? "Algo falló." });
+      setState(
+        body.ok ? { kind: "done" } : { kind: "error", message: body.error ?? "Algo falló." },
+      );
     } catch {
       setState({ kind: "error", message: "No hay conexión. Inténtalo de nuevo." });
     }

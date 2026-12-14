@@ -67,8 +67,7 @@ export default function Header() {
   // Language is read from the DOM at click time; labels switch through CSS (see <T>).
   const toggleLang = () => setLang(currentLang() === "es" ? "en" : "es");
 
-  const cur = (href: string) =>
-    path === href || path.startsWith(`${href}/`) ? "page" : undefined;
+  const cur = (href: string) => (path === href || path.startsWith(`${href}/`) ? "page" : undefined);
 
   return (
     <header>
@@ -77,15 +76,36 @@ export default function Header() {
           Anderson Laverde
         </Link>
         <div className="navlinks">
-          <Link href="/cv" aria-current={cur("/cv")}>CV</Link>
-          <Link href="/blog" aria-current={cur("/blog")}>Blog</Link>
-          <Link href="/videos" aria-current={cur("/videos")}>Videos</Link>
-          <Link href="/noticias" aria-current={cur("/noticias")}>Noticias</Link>
-          <Link href="/#contact"><T en="Contact" es="Contacto" /></Link>
+          <Link href="/cv" aria-current={cur("/cv")}>
+            CV
+          </Link>
+          <Link href="/blog" aria-current={cur("/blog")}>
+            Blog
+          </Link>
+          <Link href="/videos" aria-current={cur("/videos")}>
+            Videos
+          </Link>
+          <Link href="/noticias" aria-current={cur("/noticias")}>
+            Noticias
+          </Link>
+          <Link href="/#contact">
+            <T en="Contact" es="Contacto" />
+          </Link>
         </div>
         <div className="toggles">
           <button id="lang" className="chip" type="button" onClick={toggleLang}>
-            <T en={<><b>EN</b> / ES</>} es={<>EN / <b>ES</b></>} />
+            <T
+              en={
+                <>
+                  <b>EN</b> / ES
+                </>
+              }
+              es={
+                <>
+                  EN / <b>ES</b>
+                </>
+              }
+            />
           </button>
           <button id="palette" className="chip chip-icon" type="button" onClick={togglePalette}>
             <span className="swatches" aria-hidden="true">
@@ -93,15 +113,21 @@ export default function Header() {
               <i data-on={palette === "mint" || undefined} className="sw-mint" />
             </span>
             <span className="sr-only">
-              {palette === "cafe"
-                ? <T en="Colors: coffee. Switch to mint" es="Colores: café. Cambiar a menta" />
-                : <T en="Colors: mint. Switch to coffee" es="Colores: menta. Cambiar a café" />}
+              {palette === "cafe" ? (
+                <T en="Colors: coffee. Switch to mint" es="Colores: café. Cambiar a menta" />
+              ) : (
+                <T en="Colors: mint. Switch to coffee" es="Colores: menta. Cambiar a café" />
+              )}
             </span>
           </button>
           <button id="theme" className="chip chip-icon" type="button" onClick={toggle}>
             {theme === "dark" ? SUN : MOON}
             <span className="sr-only">
-              {theme === "dark" ? <T en="Light mode" es="Modo claro" /> : <T en="Dark mode" es="Modo oscuro" />}
+              {theme === "dark" ? (
+                <T en="Light mode" es="Modo claro" />
+              ) : (
+                <T en="Dark mode" es="Modo oscuro" />
+              )}
             </span>
           </button>
         </div>

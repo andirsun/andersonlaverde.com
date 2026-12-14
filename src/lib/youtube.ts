@@ -15,12 +15,14 @@ const NAMED_ENTITIES: Record<string, string> = {
 
 /** YouTube escapes `&`, quotes and angle brackets in feed titles. */
 function decodeEntities(text: string): string {
-  return text
-    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
-    .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(Number(dec)))
-    .replace(/&(?:lt|gt|quot|apos);/g, (match) => NAMED_ENTITIES[match])
-    // `&amp;` last, so a decoded `&` can't be read as the start of another entity
-    .replace(/&amp;/g, "&");
+  return (
+    text
+      .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
+      .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(Number(dec)))
+      .replace(/&(?:lt|gt|quot|apos);/g, (match) => NAMED_ENTITIES[match])
+      // `&amp;` last, so a decoded `&` can't be read as the start of another entity
+      .replace(/&amp;/g, "&")
+  );
 }
 
 function tagText(xml: string, name: string): string | null {

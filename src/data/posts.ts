@@ -23,7 +23,8 @@ export const FALLBACK_POSTS: Post[] = [
   },
   {
     id: "9cc025c33045",
-    title: "Un tapabocas en Murillo: La razón por la que ahora haré tecnología para salvar al mundo.",
+    title:
+      "Un tapabocas en Murillo: La razón por la que ahora haré tecnología para salvar al mundo.",
     url: "https://andirsun.medium.com/un-tapabocas-en-murillo-la-raz%C3%B3n-por-la-que-ahora-har%C3%A9-tecnolog%C3%ADa-para-salvar-al-mundo-9cc025c33045",
     published: "2021-03-14T18:21:54.000Z",
     excerpt:
@@ -34,7 +35,8 @@ export const FALLBACK_POSTS: Post[] = [
     title: "Entiende Blockchain en 1000 palabras",
     url: "https://andirsun.medium.com/entiende-blockchain-en-1000-palabras-7c0204aad83",
     published: "2020-08-12T23:48:46.000Z",
-    excerpt: "La historia de Bitcoin Y Blockchain explicada como nunca antes y lo mejor de todo, es para Dummies.",
+    excerpt:
+      "La historia de Bitcoin Y Blockchain explicada como nunca antes y lo mejor de todo, es para Dummies.",
   },
 ];
 

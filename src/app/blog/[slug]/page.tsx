@@ -23,11 +23,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: post.title,
     description: post.excerpt,
     alternates: { canonical: `/blog/${post.slug}` },
-    openGraph: { type: "article", title: post.title, description: post.excerpt, publishedTime: post.date },
+    openGraph: {
+      type: "article",
+      title: post.title,
+      description: post.excerpt,
+      publishedTime: post.date,
+    },
   };
 }
 
-const DATE = new Intl.DateTimeFormat("es-CO", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const DATE = new Intl.DateTimeFormat("es-CO", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
 
 export default async function PostPage({ params }: Props) {
   const { slug } = await params;
@@ -42,9 +52,21 @@ export default async function PostPage({ params }: Props) {
           const img = getImage(post, p.image);
           return (
             <figure key={i} className="shot">
-              <Image className={img.light && "night"} src={img.src} width={img.width} height={img.height} alt={p.text} />
+              <Image
+                className={img.light && "night"}
+                src={img.src}
+                width={img.width}
+                height={img.height}
+                alt={p.text}
+              />
               {img.light && (
-                <Image className="day" src={img.light.src} width={img.light.width} height={img.light.height} alt={p.text} />
+                <Image
+                  className="day"
+                  src={img.light.src}
+                  width={img.light.width}
+                  height={img.light.height}
+                  alt={p.text}
+                />
               )}
             </figure>
           );
@@ -69,15 +91,17 @@ export default async function PostPage({ params }: Props) {
         <h1>{post.title}</h1>
         <p className="meta">
           <time dateTime={post.date}>{DATE.format(new Date(`${post.date}T00:00:00Z`))}</time>
-          {pages.length > 0 && <> · escrito a mano, {pages.length} {pages.length === 1 ? "página" : "páginas"}</>}
+          {pages.length > 0 && (
+            <>
+              {" "}
+              · escrito a mano, {pages.length} {pages.length === 1 ? "página" : "páginas"}
+            </>
+          )}
         </p>
       </section>
 
       {pages.length > 0 ? (
-        <PostViews
-          transcript={transcript}
-          manuscript={<Manuscript pages={pages} />}
-        />
+        <PostViews transcript={transcript} manuscript={<Manuscript pages={pages} />} />
       ) : (
         transcript
       )}

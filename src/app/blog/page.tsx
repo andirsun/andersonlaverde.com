@@ -13,8 +13,18 @@ export const metadata: Metadata = {
 };
 
 const DATE = {
-  en: new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }),
-  es: new Intl.DateTimeFormat("es-CO", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }),
+  en: new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  }),
+  es: new Intl.DateTimeFormat("es-CO", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  }),
 };
 
 export default async function BlogPage() {
@@ -24,7 +34,9 @@ export default async function BlogPage() {
     <main>
       <section className="page-head">
         <span className="kind">Blog</span>
-        <h1><T en="Writing" es="Lo que pienso" /></h1>
+        <h1>
+          <T en="Writing" es="Lo que pienso" />
+        </h1>
         <p className="lede prose">
           <T
             en="What I write — technology, the environment and personal stories. New posts live here, older ones on Medium. Mostly in Spanish."
@@ -53,9 +65,13 @@ export default async function BlogPage() {
                 <span className="t">{p.title}</span>
                 {p.excerpt && <span className="x prose">{p.excerpt}</span>}
                 <span className="m">
-                  {p.source === "medium" ? "Medium" : p.handwritten
-                    ? <T en="handwritten, with transcript" es="escrito a mano, con transcripción" />
-                    : <T en="on this site" es="en esta página" />}
+                  {p.source === "medium" ? (
+                    "Medium"
+                  ) : p.handwritten ? (
+                    <T en="handwritten, with transcript" es="escrito a mano, con transcripción" />
+                  ) : (
+                    <T en="on this site" es="en esta página" />
+                  )}
                 </span>
               </span>
               <span className="arrow">{p.source === "medium" ? "↗" : "→"}</span>

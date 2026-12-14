@@ -8,8 +8,12 @@ import type { ReactNode } from "react";
 export default function T({ en, es }: { en: ReactNode; es: ReactNode }) {
   return (
     <>
-      <span data-l="en" lang="en">{en}</span>
-      <span data-l="es" lang="es">{es}</span>
+      <span data-l="en" lang="en">
+        {en}
+      </span>
+      <span data-l="es" lang="es">
+        {es}
+      </span>
     </>
   );
 }

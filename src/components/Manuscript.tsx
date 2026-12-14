@@ -36,7 +36,10 @@ export default function Manuscript({ pages }: { pages: Page[] }) {
   const updateEdges = () => {
     const el = strip.current;
     if (!el) return;
-    setEdges({ start: el.scrollLeft < 4, end: el.scrollLeft + el.clientWidth > el.scrollWidth - 4 });
+    setEdges({
+      start: el.scrollLeft < 4,
+      end: el.scrollLeft + el.clientWidth > el.scrollWidth - 4,
+    });
   };
 
   useEffect(() => {
@@ -79,7 +82,8 @@ export default function Manuscript({ pages }: { pages: Page[] }) {
     const big = zoomed.current;
     const small = open === null ? undefined : thumb(open);
     if (phase === "out") return;
-    if (big && small) big.style.transform = flip(small.getBoundingClientRect(), big.getBoundingClientRect());
+    if (big && small)
+      big.style.transform = flip(small.getBoundingClientRect(), big.getBoundingClientRect());
     setPhase("out");
     window.setTimeout(() => {
       dialog.current?.close();
@@ -138,19 +142,46 @@ export default function Manuscript({ pages }: { pages: Page[] }) {
       <figcaption>
         {!(edges.start && edges.end) && (
           <span className="ms-nav">
-            <button className="chip" type="button" disabled={edges.start} onClick={() => scrollByPage(-1)} aria-label="Página anterior">←</button>
-            <button className="chip" type="button" disabled={edges.end} onClick={() => scrollByPage(1)} aria-label="Página siguiente">→</button>
+            <button
+              className="chip"
+              type="button"
+              disabled={edges.start}
+              onClick={() => scrollByPage(-1)}
+              aria-label="Página anterior"
+            >
+              ←
+            </button>
+            <button
+              className="chip"
+              type="button"
+              disabled={edges.end}
+              onClick={() => scrollByPage(1)}
+              aria-label="Página siguiente"
+            >
+              →
+            </button>
           </span>
         )}
-        Escrito a mano, {pages.length} {pages.length === 1 ? "página" : "páginas"}. Haz clic en una página para ampliarla.
+        Escrito a mano, {pages.length} {pages.length === 1 ? "página" : "páginas"}. Haz clic en una
+        página para ampliarla.
       </figcaption>
 
-      <dialog ref={dialog} className={phase === "open" ? "ms-zoom is-visible" : "ms-zoom"} aria-label="Página ampliada">
+      <dialog
+        ref={dialog}
+        className={phase === "open" ? "ms-zoom is-visible" : "ms-zoom"}
+        aria-label="Página ampliada"
+      >
         {current && open !== null && (
           <div className="ms-zoom-page" ref={zoomed}>
-            <div className="ink" role="img" aria-label={`Página ${open + 1} de ${pages.length} del manuscrito`} style={inkStyle(current)} />
+            <div
+              className="ink"
+              role="img"
+              aria-label={`Página ${open + 1} de ${pages.length} del manuscrito`}
+              style={inkStyle(current)}
+            />
             <p className="ms-zoom-hint">
-              Página {open + 1} de {pages.length}. Clic o Esc para cerrar{pages.length > 1 ? ", ← → para cambiar de página" : ""}.
+              Página {open + 1} de {pages.length}. Clic o Esc para cerrar
+              {pages.length > 1 ? ", ← → para cambiar de página" : ""}.
             </p>
           </div>
         )}
